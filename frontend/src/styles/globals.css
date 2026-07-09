@@ -1,0 +1,406 @@
+/* ──────────────────────────────────────────────────────────
+   FONT IMPORTS
+────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES — LIGHT MODE
+────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* ── Radius ── */
+    --radius: 0.625rem;
+
+    /* ── Background / Foreground ── */
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+
+    /* ── Card ── */
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+
+    /* ── Popover ── */
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+
+    /* ── Primary — Electric Indigo ── */
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --primary-50: 239 84% 97%;
+    --primary-100: 239 84% 93%;
+    --primary-200: 239 84% 87%;
+    --primary-500: 239 84% 67%;
+    --primary-600: 239 84% 57%;
+    --primary-700: 239 84% 47%;
+    --primary-900: 239 84% 27%;
+
+    /* ── Secondary ── */
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+
+    /* ── Muted ── */
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    /* ── Accent ── */
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+
+    /* ── Destructive ── */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* ── Border / Input / Ring ── */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 239 84% 67%;
+
+    /* ── Semantic: Success ── */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 76% 95%;
+
+    /* ── Semantic: Warning ── */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 38 92% 96%;
+
+    /* ── Semantic: Info ── */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 199 89% 96%;
+
+    /* ── Semantic: Error ── */
+    --error: 0 84.2% 60.2%;
+    --error-foreground: 0 0% 100%;
+    --error-muted: 0 84.2% 96%;
+
+    /* ── Custom TechNest tokens ── */
+    --navbar-height: 4rem;
+    --sidebar-width: 16rem;
+    --sidebar-collapsed-width: 4rem;
+    --footer-height: auto;
+
+    /* ── Gradient vars ── */
+    --gradient-primary: linear-gradient(135deg, hsl(239, 84%, 67%) 0%, hsl(259, 84%, 67%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(239, 84%, 15%) 0%, hsl(259, 84%, 20%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(220, 14.3%, 97%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     CSS CUSTOM PROPERTIES — DARK MODE
+  ────────────────────────────────────────────────────────── */
+  .dark {
+    /* ── Background / Foreground ── */
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+
+    /* ── Card ── */
+    --card: 224 71.4% 6%;
+    --card-foreground: 210 20% 98%;
+
+    /* ── Popover ── */
+    --popover: 224 71.4% 6%;
+    --popover-foreground: 210 20% 98%;
+
+    /* ── Primary ── */
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --primary-50: 239 84% 10%;
+    --primary-100: 239 84% 15%;
+    --primary-200: 239 84% 22%;
+    --primary-500: 239 84% 67%;
+    --primary-600: 239 84% 72%;
+    --primary-700: 239 84% 80%;
+    --primary-900: 239 84% 92%;
+
+    /* ── Secondary ── */
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+
+    /* ── Muted ── */
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+
+    /* ── Accent ── */
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+
+    /* ── Destructive ── */
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* ── Border / Input / Ring ── */
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 239 84% 67%;
+
+    /* ── Semantic ── */
+    --success: 142 76% 46%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 142 76% 10%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 38 92% 10%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 199 89% 10%;
+
+    --error: 0 72% 51%;
+    --error-foreground: 0 0% 100%;
+    --error-muted: 0 72% 10%;
+
+    /* ── Custom TechNest tokens ── */
+    --gradient-primary: linear-gradient(135deg, hsl(239, 84%, 67%) 0%, hsl(259, 84%, 67%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(224, 71.4%, 4.1%) 0%, hsl(239, 50%, 10%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(224, 71.4%, 6%) 0%, hsl(215, 27.9%, 10%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   BASE STYLES
+────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Remove default focus ring, use custom */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring rounded-sm;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Scrollbar — webkit */
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Links */
+  a {
+    @apply transition-colors duration-150;
+  }
+
+  /* Images */
+  img {
+    @apply max-w-full;
+  }
+
+  /* Code */
+  code {
+    @apply font-mono text-sm;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   COMPONENT UTILITIES
+────────────────────────────────────────────────────────── */
+@layer components {
+  /* ── Glass Morphism ── */
+  .glass {
+    @apply bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10;
+  }
+  .glass-sm {
+    @apply bg-white/60 dark:bg-white/[0.03] backdrop-blur-lg border border-white/15 dark:border-white/[0.07];
+  }
+  .glass-card {
+    @apply glass rounded-2xl shadow-elevated;
+  }
+
+  /* ── Gradient Text ── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent;
+  }
+  .gradient-text-gold {
+    @apply bg-gradient-to-r from-amber-500 to-yellow-300 bg-clip-text text-transparent;
+  }
+
+  /* ── Shimmer Skeleton ── */
+  .skeleton {
+    @apply relative overflow-hidden bg-muted rounded-lg;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  .dark .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  }
+
+  /* ── Section ── */
+  .section {
+    @apply py-16 lg:py-24;
+  }
+  .section-sm {
+    @apply py-10 lg:py-16;
+  }
+
+  /* ── Page Container ── */
+  .page-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Card ── */
+  .card-base {
+    @apply rounded-2xl bg-card border border-border shadow-card;
+  }
+  .card-hover {
+    @apply card-base transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .card-interactive {
+    @apply card-hover cursor-pointer active:scale-[0.98];
+  }
+
+  /* ── Badge variants ── */
+  .badge-new {
+    @apply bg-success text-success-foreground text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full;
+  }
+  .badge-sale {
+    @apply bg-destructive text-destructive-foreground text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full;
+  }
+  .badge-hot {
+    @apply bg-warning text-warning-foreground text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full;
+  }
+  .badge-featured {
+    @apply bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full;
+  }
+
+  /* ── Focus ring ── */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* ── Input base ── */
+  .input-base {
+    @apply flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background;
+    @apply placeholder:text-muted-foreground;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+    @apply transition-colors duration-150;
+  }
+
+  /* ── No scrollbar utility ── */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ── Navbar ── */
+  .navbar {
+    @apply fixed top-0 left-0 right-0 z-navbar h-16;
+    @apply border-b border-border/50 bg-background/80 backdrop-blur-xl;
+    @apply transition-all duration-300;
+  }
+
+  /* ── Dot pattern background ── */
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── Grid pattern background ── */
+  .bg-grid-pattern {
+    background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+                      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ── Hero gradient ── */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* ── Product card ── */
+  .product-image-wrapper {
+    @apply relative aspect-square overflow-hidden rounded-xl bg-secondary/30;
+  }
+  .product-image {
+    @apply absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   UTILITY CLASSES
+────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* ── Text truncation ── */
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+
+  /* ── Safe area ── */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-navbar { padding-bottom: var(--navbar-height); }
+  .pt-navbar { padding-top: var(--navbar-height); }
+
+  /* ── GPU acceleration ── */
+  .gpu { transform: translateZ(0); will-change: transform; }
+
+  /* ── Aspect ratios ── */
+  .aspect-product { aspect-ratio: 4 / 3; }
+  .aspect-hero { aspect-ratio: 16 / 7; }
+
+  /* ── Ink overlay for images ── */
+  .image-overlay::after {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   PRINT STYLES
+────────────────────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { @apply bg-white text-black; }
+}

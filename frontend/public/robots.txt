@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /auth/
+
+Sitemap: https://technest.vercel.app/sitemap.xml

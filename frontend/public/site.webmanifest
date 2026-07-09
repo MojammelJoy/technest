@@ -1,0 +1,12 @@
+{
+  "name": "TechNest",
+  "short_name": "TechNest",
+  "description": "Premium Electronics Marketplace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
